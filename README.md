@@ -14,15 +14,12 @@ Build an Airflow DAG that loads **4 dimensions** and **1 fact table **, with all
 
 ```mermaid
 flowchart LR
-    C["check_tables"] --> E["extract"] --> T["transform"]
+    E["extract"] --> T["transform"]
     T --> D1["load_dim_customer"]
     T --> D2["load_dim_product"]
     T --> D3["load_dim_seller"]
     T --> D4["load_dim_date"]
     D1 & D2 & D3 & D4 --> F1["load_fact_order_items"]
-    D1 & D2 & D3 & D4 --> F2["load_fact_payment"]
-    D1 & D2 & D3 & D4 --> F3["load_fact_review"]
-    F1 & F2 & F3 --> K["check_load"]
 ```
 
 | Task | Layer | What it does |
