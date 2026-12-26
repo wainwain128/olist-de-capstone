@@ -151,6 +151,7 @@ activemq-data/
 
 # Environments
 .env
+.airflow.env
 .envrc
 .venv
 env/
@@ -218,3 +219,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+#.secret
+.env
+
+# virtual envirionment 
+.venv/
+
+#log and python cache
+*.log
+__pycache__/
+data/raw/
+logs/
