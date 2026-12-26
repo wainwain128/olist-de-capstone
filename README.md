@@ -1,12 +1,11 @@
 # Olist Star Schema with Simple TaskFlow API
 
-Build an Airflow DAG with Full Refresh Load that loads **4 dimensions** and **1 fact table **, with all dimensions running in parallel and after success all dimension tables then the facts running.
+Build an Airflow DAG that loads **4 dimensions** and **3 fact tables**, with the dimensions running in parallel and then the facts running in parallel.
 
-## What sections will be included:
+Use `simple_etl_dag.py` from class as your starting point. It already loads the 4 dimensions and `fact_order_items`. Your new work is to add **`fact_payment`** and **`fact_review`**.
 
-- Extract data from Raw Schema
-- Transform raw data to Staging Schema
-- Load to dw Schema; it is designed with a Star Schema
+## What you will practise
+
 - Writing tasks with the TaskFlow API (`@dag` and `@task`)
 - Running dimension load tasks in parallel
 
