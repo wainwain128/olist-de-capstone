@@ -1,6 +1,6 @@
 # Olist Star Schema with Simple TaskFlow API
 
-Build an Airflow DAG that loads **4 dimensions** and **3 fact tables**, with the dimensions running in parallel and then the facts running in parallel.
+Build an Airflow DAG using a Full Refresh Load to load **4 dimensions** and **1 fact table**. The four dimensions should run in parallel, and the fact table should begin loading only after all dimension tasks have completed successfully.
 
 ## What tasks will be included:
 
