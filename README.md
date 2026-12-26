@@ -2,12 +2,14 @@
 
 Build an Airflow DAG that loads **4 dimensions** and **3 fact tables**, with the dimensions running in parallel and then the facts running in parallel.
 
-Use `simple_etl_dag.py` from class as your starting point. It already loads the 4 dimensions and `fact_order_items`. Your new work is to add **`fact_payment`** and **`fact_review`**.
+## What tasks will be included:
 
-## What you will practise
-
+- Extract Raw Data
+- Transform into Staging
+- Load to dw
 - Writing tasks with the TaskFlow API (`@dag` and `@task`)
 - Running dimension load tasks in parallel
+- Running Fact tasks after finishing all dimensions successed.
 
 ## Task flow
 
@@ -26,7 +28,7 @@ flowchart LR
 | 1. `extract` | raw | Reads the `raw` tables and copies them to `staging`, unchanged |
 | 2. `transform` | staging | Cleans the data and prepares the dimensions and facts |
 | 3. `load_dim_*` | dw | Loads the 4 dimensions, **in parallel** |
-| 4. `load_fact_*` | dw | Loads the 1 facts, after all dimensions finish |
+| 4. `fact_order_items` | dw | Loads fact_order_items, after all dimensions finish |
 
 
 ## Fact tables
